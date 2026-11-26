@@ -2,39 +2,15 @@ package read
 
 import (
 	"bufio"
+	"fmt"
 	"os"
 	"strconv"
 	"strings"
 )
 
-func IntSliceInsert(targetStack []int, num int, pos int) []int {
-	targetStack = append(targetStack, 0)
-	copy(targetStack[pos+1:], targetStack[pos:])
-	targetStack[pos] = num
-	return targetStack
-}
-
-func IntSlicePop(targetStack []int) ([]int, int, bool) {
-	if len(targetStack) == 0 {
-		return targetStack, 0, false
-	} else {
-		index := len(targetStack) - 1       // Get the index of the top most element.
-		element := (targetStack)[index]     // Index into the slice and obtain the element.
-		targetStack = (targetStack)[:index] // Remove it from the stack by slicing it off.
-		return targetStack, element, true
-	}
-}
-
-func SliceContains(s []string, str string) bool {
-	for _, v := range s {
-		if v == str {
-			return true
-		}
-	}
-	return false
-}
-
-func ReadIntArrayByLine(filepath string) []int {
+// Read a file by line and return an array of integers.
+// Panics if the file cannot be read or if any line cannot be converted to an integer.
+func ReadFileToIntArrayByLine(filepath string) []int {
 	file, err := os.Open(filepath)
 	if err != nil {
 		panic(err)
@@ -53,10 +29,16 @@ func ReadIntArrayByLine(filepath string) []int {
 		intarray = append(intarray, cur)
 	}
 
+	if scanner.Err() != nil {
+		fmt.Println("Error reading file:", scanner.Err())
+	}
+
 	return intarray
 }
 
-func ReadStrArrayByLine(filepath string) []string {
+// Read a file by line and return an array of strings.
+// Panics if the file cannot be read.
+func ReadFileToStrArrayByLine(filepath string) []string {
 	file, err := os.Open(filepath)
 	if err != nil {
 		panic(err)
@@ -72,24 +54,25 @@ func ReadStrArrayByLine(filepath string) []string {
 		strarray = append(strarray, cur)
 	}
 
+	if scanner.Err() != nil {
+		fmt.Println("Error reading file:", scanner.Err())
+	}
+
 	return strarray
 }
 
+// Convert a string to an array of characters.
 func StrToCharArray(str string) []string {
 	runes := []rune(str)
 	var chars []string
-	for i := 0; i < len(runes); i++ {
+	for i := range runes {
 		chars = append(chars, string(runes[i]))
 	}
 	return chars
 }
 
-func RemoveFromStringSlice(s []string, i int) []string {
-	s[i] = s[len(s)-1]
-	return s[:len(s)-1]
-}
-
-func IntArrayToString(intarray []int) string {
+// Convert an array of integers to a string.
+func IntArrayToStr(intarray []int) string {
 	result := ""
 	for _, num := range intarray {
 		result = result + strconv.Itoa(num)
@@ -97,20 +80,20 @@ func IntArrayToString(intarray []int) string {
 	return result
 }
 
-func CharArrayToIntArray(str []string) []int {
+// Convert an array of strings to an array of integers.
+func StringArrayToIntArray(str []string) []int {
 	var ints []int
-	for i := 0; i < len(str); i++ {
+	for i := range str {
 		cur, _ := strconv.Atoi(str[i])
 		ints = append(ints, cur)
 	}
 	return ints
 }
 
+// Convert an integer to an array of its digits.
 func IntToIntArray(number int) []int {
 	numstr := strconv.Itoa(number)
-	//fmt.Printf("%#v", numstr)
 	strarray := strings.Split(numstr, "")
-	//fmt.Printf("%#v", strarray)
 	var intarray []int
 	for _, i := range strarray {
 		j, _ := strconv.Atoi(i)
@@ -119,6 +102,7 @@ func IntToIntArray(number int) []int {
 	return intarray
 }
 
+// Convert a string to an array of words.
 func StrToWordArray(str string) []string {
 	words := strings.Split(str, " ")
 	return words

@@ -1,5 +1,9 @@
 package read
 
+import (
+	"reflect"
+)
+
 // Stack where the last item in the slice is the top
 type Stack[T any] struct {
 	items []T
@@ -53,4 +57,27 @@ func (s *Stack[T]) IsEmpty() bool {
 
 func (s *Stack[T]) Size() int {
 	return len(s.items)
+}
+
+// Contains checks if the stack contains a specific item
+func (s *Stack[T]) Contains(item T) bool {
+	for _, v := range s.items {
+		switch s1 := any(v).(type) {
+		case string:
+			s2, ok := any(item).(string)
+			if ok && s1 == s2 {
+				return true
+			}
+		case int:
+			s2, ok := any(item).(int)
+			if ok && s1 == s2 {
+				return true
+			}
+		default:
+			if reflect.DeepEqual(v, item) {
+				return true
+			}
+		}
+	}
+	return false
 }

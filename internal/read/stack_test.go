@@ -35,3 +35,23 @@ func TestStackPop(t *testing.T) {
 	assert.Equal(t, 3, top)
 	assert.Equal(t, 2, stack.Size())
 }
+
+func TestStackContainsString(t *testing.T) {
+	stack := NewStack[string]()
+	stack.Push("hello")
+	stack.Push("world")
+	assert.True(t, stack.Contains("hello"))
+	assert.True(t, stack.Contains("world"))
+	assert.False(t, stack.Contains("foo"))
+}
+
+func TestStackContainsInt(t *testing.T) {
+	stack := NewStack[int]()
+	stack.Push(1)
+	stack.Push(2)
+	stack.Push(3)
+	assert.True(t, stack.Contains(1))
+	assert.True(t, stack.Contains(2))
+	assert.True(t, stack.Contains(3))
+	assert.False(t, stack.Contains(4))
+}
